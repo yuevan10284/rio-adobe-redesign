@@ -7,7 +7,49 @@
 <meta name="description" content="Fresh, wholesome Southwest-style Mexican food in Cupertino, CA. Made in-house daily — no lard, no trans-fats, no MSG. Lunch & dinner, take-out and catering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://rio-adobe-redesign.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rio Adobe Southwest Cafe">
+<meta property="og:title" content="Rio Adobe Southwest Cafe — Cupertino, CA">
+<meta property="og:description" content="Fresh, wholesome Southwest-style Mexican food in Cupertino, CA. Made in-house daily — no lard, no trans-fats, no MSG. Lunch & dinner, take-out and catering.">
+<meta property="og:url" content="https://rio-adobe-redesign.vercel.app/">
+<meta property="og:image" content="https://rio-adobe-redesign.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rio Adobe Southwest Cafe — Cupertino, CA">
+<meta name="twitter:description" content="Fresh, wholesome Southwest-style Mexican food in Cupertino, CA. Made in-house daily — no lard, no trans-fats, no MSG. Lunch & dinner, take-out and catering.">
+<meta name="twitter:image" content="https://rio-adobe-redesign.vercel.app/og-image.jpg">
+<link rel="stylesheet" href="styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Rio Adobe Southwest Cafe",
+  "image": "https://rio-adobe-redesign.vercel.app/img/storefront.jpg",
+  "url": "https://rio-adobe-redesign.vercel.app/",
+  "telephone": "+1-408-873-1600",
+  "servesCuisine": ["Mexican", "Southwestern"],
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "10525 S. De Anza Blvd. #100",
+    "addressLocality": "Cupertino",
+    "addressRegion": "CA",
+    "postalCode": "95014",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "21:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "11:00", "closes": "21:00" }
+  ],
+  "menu": "https://rio-adobe-redesign.vercel.app/menu.html",
+  "acceptsReservations": "False"
+}
+</script>
 </head>
 <body>
 
@@ -58,7 +100,13 @@
     </svg>
     <div class="wrap hero-grid">
       <div class="reveal-group">
-        <span class="eyebrow">Cupertino, CA · De Anza &amp; McClellan</span>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <span class="eyebrow">Cupertino, CA · De Anza &amp; McClellan</span>
+          <span class="status-badge" data-state="closed">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking hours…</span>
+          </span>
+        </div>
         <svg class="flourish" viewBox="0 0 100 24" fill="none" aria-hidden="true"><path d="M2 12c8-10 16-10 22 0s14 10 22 0 16-10 22 0 14 10 22 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="12" r="2.5" fill="currentColor"/></svg>
         <h1>Southwest cooking,<br>made the <em>adobe</em> way.</h1>
         <p class="hero-sub">Fresh, wholesome Mexican &amp; Southwestern plates at everyday prices — made in-house daily from scratch, with no lard, no trans-fats, and no MSG. Open for lunch &amp; dinner, every day.</p>
@@ -84,7 +132,7 @@
     </div>
   </section>
 
-  <section class="pledge">
+  <section class="pledge torn-edge-top torn-edge-bottom">
     <div class="wrap pledge-grid reveal-group">
       <div>
         <span class="eyebrow">The pledge</span>
@@ -124,6 +172,22 @@
           <div class="ticket-row"><span>Quesadilla Hongos</span><span class="leader"></span><span class="price">$14.95</span></div>
           <p class="ticket-desc">Wild mushrooms and Monterey Jack on a parmesan-crusted tortilla, with Caesar dressing.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0; padding-bottom:0;">
+    <div class="wrap">
+      <div class="reviews-card reveal">
+        <div>
+          <span class="eyebrow">On Google</span>
+          <div class="reviews-stat">
+            <span class="reviews-score">4.5</span>
+            <span class="reviews-stars" aria-hidden="true">★★★★★</span>
+          </div>
+          <p class="reviews-note">Rated by hundreds of diners in Cupertino — read what they're saying before you order.</p>
+        </div>
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Rio+Adobe+Southwest+Cafe+Cupertino+CA" target="_blank" rel="noopener">Read our Google reviews →</a>
       </div>
     </div>
   </section>
@@ -185,10 +249,13 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© 2026 Rio Adobe Southwest Cafe.</span>
-    <span>Mon–Fri 11–9:30 · Sat–Sun 11–9</span>
+    <span class="status-badge" data-state="closed">
+      <span class="status-dot"></span>
+      <span class="status-text">Checking hours…</span>
+    </span>
   </div>
 </footer>
 
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

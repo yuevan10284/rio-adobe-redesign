@@ -106,3 +106,51 @@ function requestScrollUpdate() {
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate);
 updateOnScroll();
+
+// ---------- live open/closed status ----------
+// Hours: Mon-Fri 11:00-21:30, Sat-Sun 11:00-21:00, restaurant's own
+// timezone (Cupertino, CA) regardless of the visitor's local clock.
+function formatClock(totalMinutes) {
+  let h = Math.floor(totalMinutes / 60) % 24;
+  const m = totalMinutes % 60;
+  const ampm = h >= 12 ? 'pm' : 'am';
+  h = h % 12 || 12;
+  return `${h}:${String(m).padStart(2, '0')}${ampm}`;
+}
+
+function updateOpenStatus() {
+  const badges = document.querySelectorAll('.status-badge');
+  if (!badges.length) return;
+
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const isWeekend = map.weekday === 'Sat' || map.weekday === 'Sun';
+  const minutesNow = (parseInt(map.hour, 10) % 24) * 60 + parseInt(map.minute, 10);
+  const openMin = 11 * 60;
+  const closeMin = isWeekend ? 21 * 60 : 21 * 60 + 30;
+  const isOpen = minutesNow >= openMin && minutesNow < closeMin;
+
+  let text;
+  if (isOpen) {
+    text = closeMin - minutesNow <= 30
+      ? 'Open now — closing soon'
+      : `Open now — until ${formatClock(closeMin)}`;
+  } else {
+    text = minutesNow < openMin ? 'Closed — opens today at 11:00am' : 'Closed — opens tomorrow at 11:00am';
+  }
+
+  badges.forEach((badge) => {
+    badge.dataset.state = isOpen ? 'open' : 'closed';
+    const textEl = badge.querySelector('.status-text');
+    if (textEl) textEl.textContent = text;
+  });
+}
+
+updateOpenStatus();
+setInterval(updateOpenStatus, 60000);
