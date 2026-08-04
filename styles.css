@@ -597,6 +597,32 @@ h1, h2, h3 {
 .reviews-stars { color: var(--gold); letter-spacing: 0.08em; font-size: 1.15rem; }
 .reviews-note { margin: 0; max-width: 36ch; font-size: 0.92rem; color: color-mix(in srgb, var(--ink) 72%, transparent); }
 
+.review-quote {
+  margin: 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--paper-line);
+  max-width: 26ch;
+  flex: 1;
+}
+.review-quote p {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+.review-quote cite {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+@media (max-width: 800px) {
+  .review-quote { border-left: none; border-top: 1px solid var(--paper-line); padding-left: 0; padding-top: 1.25rem; max-width: none; }
+}
+
 /* ---------- visit / two-col ---------- */
 .visit-grid {
   display: grid;
