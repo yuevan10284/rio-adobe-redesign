@@ -107,6 +107,45 @@ window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate);
 updateOnScroll();
 
+// ---------- rotating reviews ----------
+document.querySelectorAll('.review-carousel').forEach((carousel) => {
+  const slides = carousel.querySelectorAll('.review-slide');
+  const dots = carousel.querySelectorAll('.review-dot');
+  if (slides.length < 2) return;
+
+  let index = 0;
+  let timer = null;
+
+  function show(i) {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('is-active', n === index));
+    dots.forEach((d, n) => d.classList.toggle('is-active', n === index));
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  function start() {
+    if (prefersReducedMotion) return; // let people click dots manually instead
+    stop();
+    timer = setInterval(() => show(index + 1), 6000);
+  }
+
+  dots.forEach((dot, n) => {
+    dot.addEventListener('click', () => {
+      show(n);
+      start();
+    });
+  });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+
+  show(0);
+  start();
+});
+
 // ---------- live open/closed status ----------
 // Hours: Mon-Fri 11:00-21:30, Sat-Sun 11:00-21:00, restaurant's own
 // timezone (Cupertino, CA) regardless of the visitor's local clock.
