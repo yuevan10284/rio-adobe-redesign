@@ -317,7 +317,7 @@ h1, h2, h3 {
   font-size: var(--step-4);
   margin-block: 0.4em 0.35em;
 }
-.hero h1 em {
+.hero h1 em, .hero-sub em {
   font-style: italic;
   color: var(--chile);
 }
